@@ -3,20 +3,23 @@ package com.EventNotificator.EventNotificator.EventChamges;
 import java.time.OffsetDateTime;
 import java.util.List;
 
-public class EventChangesMessage {
+public record EventChangesMessage (
 
-    private Long eventId;
-    private Long changedByUserId;
-    private Long ownerId;
+        Long id,
 
-    private FieldChange<String> name;
-    private FieldChange<Integer> maxPlaces;
-    private FieldChange<OffsetDateTime> date;
-    private FieldChange<Integer> cost;
-    private FieldChange<Integer> duration;
-    private FieldChange<Long> locationId;
-    private FieldChange<EventStatus> status;
+        Long eventId,
+        Long changedByUserId,
+        Long ownerId,
 
-    private List<Long> RegisteredUserIds;
+        FieldChange<String> name,
+        FieldChange<Integer> maxPlaces,
+        FieldChange<OffsetDateTime> date,
+        FieldChange<Integer> cost,
+        FieldChange<Integer> duration,
+        FieldChange<Long> locationId,
+        FieldChange<EventStatus> status,
+
+        List<Long> RegisteredUserIds
+) {
 
 }
