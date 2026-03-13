@@ -82,4 +82,38 @@ public class EventChangesMessageConverter {
         );
     }
 
+    public EventChangesMessage toDomain(EventChangesMessageDto dto) {
+        return new EventChangesMessage(
+                dto.id(),
+                dto.eventId(),
+                dto.changedByUserId(),
+                dto.ownerId(),
+                dto.name(),
+                dto.maxPlaces(),
+                dto.date(),
+                dto.cost(),
+                dto.duration(),
+                dto.locationId(),
+                dto.status(),
+                dto.RegisteredUserIds()
+        );
+    }
+
+    public EventChangesMessageDto toDto(EventChangesMessage domain) {
+        return new EventChangesMessageDto(
+                domain.id(),
+                domain.eventId(),
+                domain.changedByUserId(),
+                domain.ownerId(),
+                domain.name(),
+                domain.maxPlaces(),
+                domain.date(),
+                domain.cost(),
+                domain.duration(),
+                domain.locationId(),
+                domain.status(),
+                domain.RegisteredUserIds()
+        );
+    }
+
 }
