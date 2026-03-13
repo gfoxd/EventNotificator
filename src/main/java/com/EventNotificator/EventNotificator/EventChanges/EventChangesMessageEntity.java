@@ -1,4 +1,4 @@
-package com.EventNotificator.EventNotificator.EventChamges;
+package com.EventNotificator.EventNotificator.EventChanges;
 
 import jakarta.persistence.*;
 

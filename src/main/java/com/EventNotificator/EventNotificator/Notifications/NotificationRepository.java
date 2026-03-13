@@ -1,6 +1,6 @@
 package com.EventNotificator.EventNotificator.Notifications;
 
-import com.EventNotificator.EventNotificator.EventChamges.EventChangesMessage;
+import com.EventNotificator.EventNotificator.EventChanges.EventChangesMessage;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

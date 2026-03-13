@@ -1,4 +1,4 @@
-package com.EventNotificator.EventNotificator.EventChamges;
+package com.EventNotificator.EventNotificator.EventChanges;
 
 import java.util.ArrayList;
 import java.util.List;
