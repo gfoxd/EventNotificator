@@ -2,6 +2,7 @@ package com.EventNotificator.EventNotificator.Security;
 
 import com.EventNotificator.EventNotificator.Users.Role;
 import io.jsonwebtoken.*;
+import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -16,8 +17,13 @@ public class JwtUtil {
     @Value("${jwt.expiration}")
     private Long expiration;
 
-    @Value("${jwt.secret}")
     private SecretKey secretKey;
+
+    public JwtUtil(
+            @Value("${jwt.secret}") String secret
+    ) {
+        this.secretKey = Keys.hmacShaKeyFor(secret.getBytes());
+    }
 
     public Boolean validateToken(String token) {
         try {
