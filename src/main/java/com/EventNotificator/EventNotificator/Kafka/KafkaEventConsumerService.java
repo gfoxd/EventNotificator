@@ -18,7 +18,7 @@ public class KafkaEventConsumerService {
     public void consume(EventChangesMessage eventChangesMessage) {
         log.info("Received event changes message: {}", eventChangesMessage);
 
-
+        System.out.println("Получено сообщение: " + eventChangesMessage);
     }
 
 }

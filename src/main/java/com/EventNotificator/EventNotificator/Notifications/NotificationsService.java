@@ -10,7 +10,7 @@ import java.util.List;
 @Service
 public class NotificationsService {
 
-    public EventChangesMessage getUnreadNotificationsByUserToken(
+    public List<EventChangesMessage> getUnreadNotificationsByUserToken(
             String token
     ) {
         List<EventChangesMessage> eventChangesMessageList = new ArrayList<>();
