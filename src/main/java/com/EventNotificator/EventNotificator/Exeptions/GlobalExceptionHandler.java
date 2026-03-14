@@ -64,4 +64,21 @@ public class GlobalExceptionHandler {
                 .body(errorDto);
     }
 
+    @ExceptionHandler(DeserializationException.class)
+    public ResponseEntity<ServerErrorDto> handleDeserializationException(
+            DeserializationException e
+    ) {
+        logger.error("Got exception: " + e.getMessage());
+
+        var errorDto = new ServerErrorDto(
+                "Ошибка десериализации",
+                "Десериализации не удалась, проверьте передаваемую сущность",
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(errorDto);
+    }
+
 }

@@ -1,6 +1,7 @@
 package com.EventNotificator.EventNotificator.Util;
 
 import com.EventNotificator.EventNotificator.EventChanges.EventChangesMessage;
+import com.EventNotificator.EventNotificator.Exeptions.DeserializationException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.kafka.common.serialization.Deserializer;
 
@@ -23,7 +24,7 @@ public class CustomJsonDeserializer<T> implements Deserializer<T> {
         try {
             return objectMapper.readValue(data, (Class<T>) EventChangesMessage.class);
         } catch (Exception e) {
-            throw new RuntimeException("Ошибка десериализации JSON", e);
+            throw new DeserializationException("Ошибка десериализации JSON");
         }
     }
 
