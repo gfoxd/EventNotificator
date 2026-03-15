@@ -1,16 +1,20 @@
 package com.EventNotificator.EventNotificator.Notifications;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public class NotificationIdsRequest {
 
-    private List<Long> ids;
+    @NotNull(message = "List of notification IDs cannot be null")
+    @NotEmpty(message = "List of notification IDs cannot be empty")
+    private List<Long> notificationIds;
 
-    public List<Long> getIds() {
-        return ids;
+    public List<Long> getNotificationIds() {
+        return notificationIds;
     }
 
-    public void setIds(List<Long> ids) {
-        this.ids = ids;
+    public void setNotificationIds(List<Long> notificationIds) {
+        this.notificationIds = notificationIds;
     }
 }

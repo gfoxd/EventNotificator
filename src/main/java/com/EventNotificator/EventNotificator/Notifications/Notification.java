@@ -1,5 +1,8 @@
 package com.EventNotificator.EventNotificator.Notifications;
 
+
+import com.EventNotificator.EventNotificator.EventChanges.EventChangesMessage;
+
 import java.time.OffsetDateTime;
 
 public record Notification(
@@ -8,7 +11,8 @@ public record Notification(
         OffsetDateTime offsetDateTime,
         Boolean readed,
         Long userId,
-        Long EventChangesMessageId
+        Long EventChangesMessageId,
+        EventChangesMessage eventChangesMessage
 
 ) {
 }

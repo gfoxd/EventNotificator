@@ -57,7 +57,7 @@ public class NotificationsController {
 
         token = token.substring(7).trim();
 
-        notificationsService.markNotificationsAsRead(token, request.getIds());
+        notificationsService.markNotificationsAsRead(token, request.getNotificationIds());
 
         return ResponseEntity
                 .status(HttpStatus.NO_CONTENT)

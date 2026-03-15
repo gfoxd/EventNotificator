@@ -1,5 +1,6 @@
 package com.EventNotificator.EventNotificator.Notifications;
 
+import com.EventNotificator.EventNotificator.EventChanges.EventChangesMessageEntity;
 import jakarta.persistence.*;
 
 import java.time.OffsetDateTime;
@@ -10,19 +11,20 @@ public class NotificationEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Column(name = "offsetDateTime")
-    OffsetDateTime offsetDateTime;
+    private OffsetDateTime offsetDateTime;
 
     @Column(name = "readed")
-    Boolean readed;
+    private Boolean readed;
 
     @Column(name = "userId")
-    Long userId;
+    private Long userId;
 
-    @Column(name = "eventChangesMessageId")
-    Long eventChangesMessageId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "eventChangesMessageId", referencedColumnName = "id")
+    private EventChangesMessageEntity eventChangesMessageEntity;
 
     public NotificationEntity() {
     }
@@ -32,13 +34,13 @@ public class NotificationEntity {
             OffsetDateTime offsetDateTime,
             Boolean readed,
             Long userId,
-            Long eventChangesMessageId
+            EventChangesMessageEntity eventChangesMessageEntity
     ) {
         this.id = id;
         this.offsetDateTime = offsetDateTime;
         this.readed = readed;
         this.userId = userId;
-        this.eventChangesMessageId = eventChangesMessageId;
+        this.eventChangesMessageEntity = eventChangesMessageEntity;
     }
 
     public Long getId() {
@@ -73,11 +75,15 @@ public class NotificationEntity {
         this.userId = userId;
     }
 
-    public Long getEventChangesMessageId() {
-        return eventChangesMessageId;
+    public EventChangesMessageEntity getEventChangesMessageEntity() {
+        return eventChangesMessageEntity;
     }
 
-    public void setEventChangesMessageId(Long eventChangesMessageId) {
-        this.eventChangesMessageId = eventChangesMessageId;
+    public void setEventChangesMessageEntity(EventChangesMessageEntity eventChangesMessageEntity) {
+        this.eventChangesMessageEntity = eventChangesMessageEntity;
+    }
+
+    public Long getEventChangesMessageId() {
+        return eventChangesMessageEntity != null ? eventChangesMessageEntity.getId() : null;
     }
 }

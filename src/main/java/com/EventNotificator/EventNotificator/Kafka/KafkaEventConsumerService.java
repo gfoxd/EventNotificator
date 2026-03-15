@@ -51,7 +51,8 @@ public class KafkaEventConsumerService {
                     OffsetDateTime.now(),
                     false,
                     eventChangesMessageAfterSave.getRegisteredUserIds().get(i),
-                    eventChangesMessageAfterSave.getId()
+                    eventChangesMessageAfterSave.getId(),
+                    eventChangesMessageAfterSave
                     );
 
             notificationsService.saveNotification(notification);

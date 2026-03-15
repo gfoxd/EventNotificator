@@ -22,10 +22,11 @@ public interface NotificationRepository extends JpaRepository<NotificationEntity
     );
 
     @Query("""
-        SELECT n FROM NotificationEntity n
-        WHERE n.userId = :userId
-        AND n.readed = false
-    """)
+    SELECT DISTINCT n FROM NotificationEntity n
+    JOIN FETCH n.eventChangesMessageEntity ecm
+    WHERE n.userId = :userId
+    AND n.readed = false
+""")
     List<NotificationEntity> getUnreadNotificationsByUserId(
             @Param("userId") Long userId
     );
