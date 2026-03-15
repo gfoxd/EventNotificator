@@ -43,15 +43,15 @@ public class KafkaEventConsumerService {
                     eventChangesMessageConverter.toEntity(eventChangesMessage)
         ));
 
-        Integer numberOfRegisteredUsers = eventChangesMessageAfterSave.registeredUserIds().size();
+        Integer numberOfRegisteredUsers = eventChangesMessageAfterSave.getRegisteredUserIds().size();
 
         for (Integer i = 0; i < numberOfRegisteredUsers; i++) {
             Notification notification = new Notification(
                     null,
                     OffsetDateTime.now(),
                     false,
-                    eventChangesMessageAfterSave.registeredUserIds().get(i),
-                    eventChangesMessageAfterSave.id()
+                    eventChangesMessageAfterSave.getRegisteredUserIds().get(i),
+                    eventChangesMessageAfterSave.getId()
                     );
 
             notificationsService.saveNotification(notification);

@@ -1,5 +1,6 @@
 package com.EventNotificator.EventNotificator.Notifications;
 
+import com.EventNotificator.EventNotificator.EventChanges.EventChangesMessage;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 

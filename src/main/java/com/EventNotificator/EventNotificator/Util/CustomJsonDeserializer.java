@@ -7,11 +7,9 @@ import org.apache.kafka.common.serialization.Deserializer;
 
 import java.util.Map;
 
-public class CustomJsonDeserializer<T> implements Deserializer<T> {
+public class CustomJsonDeserializer implements Deserializer<EventChangesMessage> {
 
     private ObjectMapper objectMapper;
-
-    public CustomJsonDeserializer() {}
 
     @Override
     public void configure(Map<String, ?> configs, boolean isKey) {
@@ -20,15 +18,14 @@ public class CustomJsonDeserializer<T> implements Deserializer<T> {
     }
 
     @Override
-    public T deserialize(String topic, byte[] data) {
+    public EventChangesMessage deserialize(String topic, byte[] data) {
         try {
-            return objectMapper.readValue(data, (Class<T>) EventChangesMessage.class);
+            return objectMapper.readValue(data, EventChangesMessage.class);
         } catch (Exception e) {
-            throw new DeserializationException("Ошибка десериализации JSON");
+            throw new DeserializationException("Ошибка десериализации JSON: " + e.getMessage());
         }
     }
 
     @Override
     public void close() {}
-
 }
