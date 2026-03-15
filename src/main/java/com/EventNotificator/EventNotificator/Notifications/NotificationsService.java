@@ -1,6 +1,5 @@
 package com.EventNotificator.EventNotificator.Notifications;
 
-import com.EventNotificator.EventNotificator.EventChanges.EventChangesMessage;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -9,6 +8,17 @@ import java.util.List;
 
 @Service
 public class NotificationsService {
+
+    private final NotificationRepository notificationRepository;
+    private final NotificationConverter notificationConverter;
+
+    public NotificationsService(
+            NotificationRepository notificationRepository,
+            NotificationConverter notificationConverter
+    ) {
+        this.notificationRepository = notificationRepository;
+        this.notificationConverter = notificationConverter;
+    }
 
     public List<EventChangesMessage> getUnreadNotificationsByUserToken(
             String token
@@ -24,6 +34,14 @@ public class NotificationsService {
             List<Long> idOfReadNotifications
     ) {
 
+    }
+
+    public Notification saveNotification(Notification notification) {
+        NotificationEntity notificationEntity = notificationRepository.save(
+                notificationConverter.toEntity(notification)
+        );
+
+        return notificationConverter.toDomain(notificationEntity);
     }
 
 }
