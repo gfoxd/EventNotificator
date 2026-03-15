@@ -92,5 +92,38 @@ public class EventChangesMessageConverter {
         return message;
     }
 
+    public EventChangesMessageDto toDto(EventChangesMessage domain) {
+        return new EventChangesMessageDto(
+                domain.getId(),
+                domain.getEventId(),
+                domain.getChangedByUserId(),
+                domain.getOwnerId(),
+                domain.getName(),
+                domain.getMaxPlaces(),
+                domain.getDate(),
+                domain.getCost(),
+                domain.getDuration(),
+                domain.getLocationId(),
+                domain.getStatus(),
+                domain.getRegisteredUserIds()
+        );
+    }
+
+    public EventChangesMessage toDomain(EventChangesMessageDto dto) {
+        EventChangesMessage domain = new EventChangesMessage();
+        domain.setId(dto.id());
+        domain.setEventId(dto.eventId());
+        domain.setChangedByUserId(dto.changedByUserId());
+        domain.setOwnerId(dto.ownerId());
+        domain.setName(dto.name());
+        domain.setMaxPlaces(dto.maxPlaces());
+        domain.setDate(dto.date());
+        domain.setCost(dto.cost());
+        domain.setDuration(dto.duration());
+        domain.setLocationId(dto.locationId());
+        domain.setStatus(dto.status());
+        domain.setRegisteredUserIds(dto.RegisteredUserIds());
+        return domain;
+    }
 
 }

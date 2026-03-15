@@ -1,22 +1,45 @@
 package com.EventNotificator.EventNotificator.Notifications;
 
-import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @Repository
 public interface NotificationRepository extends JpaRepository<NotificationEntity, Long> {
 
     @Modifying
-    @Transactional
-    @Query(
-            value = "DELETE FROM notifications WHERE offset_date_time < :oneWeekAgo",
-            nativeQuery = true
-    )
-    void deleteNotificationsOlderThanWeek(OffsetDateTime oneWeekAgo);
+    @Query("""
+        DELETE FROM NotificationEntity n
+        WHERE n.offsetDateTime < :oneWeekAgo
+    """)
+    void deleteNotificationsOlderThanWeek(
+            @Param("oneWeekAgo") OffsetDateTime oneWeekAgo
+    );
+
+    @Query("""
+        SELECT n FROM NotificationEntity n
+        WHERE n.userId = :userId
+        AND n.readed = false
+    """)
+    List<NotificationEntity> getUnreadNotificationsByUserId(
+            @Param("userId") Long userId
+    );
+
+    @Modifying
+    @Query("""
+    UPDATE NotificationEntity n
+    SET n.readed = true
+    WHERE n.userId = :userId
+    AND n.id IN :idOfReadNotifications
+""")
+    void markNotificationsAsRead(
+            @Param("userId") Long userId,
+            @Param("idOfReadNotifications") List<Long> idOfReadNotifications
+    );
 
 }
