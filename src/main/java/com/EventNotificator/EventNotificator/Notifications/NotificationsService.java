@@ -4,6 +4,7 @@ import com.EventNotificator.EventNotificator.EventChanges.EventChangesMessage;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,6 +44,13 @@ public class NotificationsService {
         );
 
         return notificationConverter.toDomain(notificationEntity);
+    }
+
+    @Transactional
+    public void deleteOldNotifications() {
+
+        notificationRepository.deleteNotificationsOlderThanWeek(OffsetDateTime.now().minusWeeks(1));
+
     }
 
 }
